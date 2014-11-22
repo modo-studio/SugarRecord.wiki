@@ -1,1 +1,0 @@
-https://github.com/SugarRecord/SugarRecord/wiki/Setup-SugarRecord
