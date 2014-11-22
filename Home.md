@@ -1,1 +1,1 @@
-Welcome to the SugarRecord wiki!
+https://github.com/SugarRecord/SugarRecord/wiki/Setup-SugarRecord
