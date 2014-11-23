@@ -1,100 +1,64 @@
-With everything setup we're ready to start working with our database models. The main  advantage of using SugarRecord  is its fresh and sugar syntax that allows you to do operations that whould take more than one line in CoreData/Realm in just one human-readable line.
+## Integrate in your project
+Cocoapods doesn't support support Swift libraries yet so the instalation process has to be manual. To import SugarRecord into your project:
 
-The basic operations we can do with dataase models are: creation, edition, deletion and querying.
+### CoreData/Realm (without Restkit)
 
-## Transactions
+1. Download the project into your project's libraries folder. You can use git submodules too `git submodule add https://github.com/sugarrecord/sugarrecord myproject/libraries`
+2. You have to add now the project files **into your project's target**. To do it, Drag SugarRecord.xcodeproj to your project in the Project Navigator that you'll find on the `SugarRecord/project` folder.
+3. Finally you have to specify which framework you would like to compile with your project. There are three:
 
-Operations like edition/deletion/creation **MUST** be grouped in a transaction. The way to group different operations into a single trasaction is using the following methods of the SugarRecordContext:
+- SRCoreData
+- SRRealm
 
-```swift
-context.beginWriting()
-context.endWriting()
-```
-**It's very important to notify the context when you are going to execute any of these kind of operations**, otherwise the app might crash. Moreover, remember that the changes are persisted once you call `endWriting()`, otherwise they will be in your object but not in the database.
+4. In the *build phases* tab of your project's main target. Add the `.framework` you chose in the **Target Dependencies** group.
+5. Click on the + button at the top left of the panel and select **New Copy Files Phase**. Rename this new phase to "Copy Frameworks", set the "Destination" to "Frameworks", and add the `.framework` you chose
+6. Import `SRCoreDataRestKit/SRCoreData/SRRealm` wherever you want to use it. Otherwise the classes won't be visible
 
-*Note: If you want to cancel a transaction and return everything to the previous status you can do it using the `cancelWriting()* method.
+*Note: As soon as CocoaPod supports it the library will have a pod to make this process easier for everybody*
 
+### CoreData with Restkit
 
-## Objects creation
+1. Your project needs the RetKit framework. Install it using CocoaPods or its Github Repo steps.
+2. Ensure that your project has the CoreData framework too.
+3. Drag the `/library` folder into your project and rename it to `SugarRecord`
+4. Remove the Realm folder because you don't need it.
+4. Build and Run your project!
 
-ManagedObjects and RLMObjects have extensions to make the creation easier. Methods included there are connected with SugarRecord and the stacks you previously setup. The example below shows the creation of an user without mattering if it's a RLMObject OR A CoreData object
-```swift
-var user: User = User.create() as User
-user.name = "Pepito"
-user.age = 21
-let saved: Bool = user.save()
-```
-**Note:** * what `save()` method actually does it o save the context **where** the object is alive
+## Initialize SugarRecord with a stack
 
-#TODO: If the user saves  n times it will be saved n times , defensive code has to be added here.
-
-### Objects edition
-
-To edit your objects you have to notify SugarRecord that you are going to start/end an edition. If you are going to edit only one object you can do it quickly with the methods `beginWriting()` and `endWriting() `. It's very important to tell SugarRecord about any edition or you app might crash. Take a look to the example below
+SugarRecord needs you to pass the stack you are going to work with *(you can learn more about stacks [here](TODO))*. There are some stacks availables to use directly but you can implement your own regarding your needs. Keep in mind that it's important to set it because otherwise SugarRecord won't have a way communicate your models with the database. Take a look how it would be using the default stack of Realm and CoreData:
 
 ```swift
-user.beginWriting()
-user.name = "Pepito"
-user.age++
-user.endWriting()
+// Example initializing SugarRecord with the default Realm
+SugarRecord.addStack(DefaultREALMStack(stackName: "MyDatabase", stackDescription: "My database using the lovely library SugarRecord"))
+
+// Example initializing SugarRecord with the default CoreData stack
+let stack: DefaultCDStack = DefaultCDStack(databaseName: "Database.sqlite", automigrating: true)
+SugarRecord.addStack(stack)
 ```
-**Note:** `beginWriting()` and `endWriting()` notify the context where the object is alive about modifications. In case of Realm `beginWriting()` notification is specially critical forgetting it causes a crash of the app.
 
-### Objects deletion
+## App's lifecycle notifications
 
-If you want to delete an object that you have in a SugarRecord context you can do it easily using the method `delete()`. **It's very important** to call `beginWriting()` and `endWriting()` here too to notify the library about the changes you are making. Take a look to the examples below:
+Once you have the stack set, a connection between SugarRecord and your app's lifecycle is **REQUIRED** in order to execute cleaning and saving internal tasks. **Ensure** you have the following calls in your app delegate:
 
 ```swift
-// 3-Lines syntax
-user.beginWriting()
-user.delete()
-user.endWriting()
+func applicationWillResignActive(application: UIApplication!) {
+  SugarRecord.applicationWillResignActive()
+}
 
-// 1-Line syntax
-user.beginWriting().delete().endWriting()
+func applicationWillEnterForeground(application: UIApplication!) {
+  SugarRecord.applicationWillEnterForeground()
+}
+
+func applicationWillTerminate(application: UIApplication!) {
+  SugarRecord.applicationWillTerminate()
+}
 ```
 
-### Objects querying
+## Setup the log level
 
-Fetching elements had never been so easy as it's now with SugarRecord. Take a look to the examples below because they are self-explaining:
+By default the log level of the library is `Info`. If you want to change it you can do it with:
 
 ```swift
-let users: [User]? = User.sorted(by:"name", ascending: true).firsts(10).find()?
-users: User? = User().find()?.first as User?
-users: [User]? = User("age", equalTo: "10").sorted(by:"name", ascending: true).find() as [User]?
-users: [User]? = User.all().find() as [User]?
+SugarRecordLogger.currentLevel = SugarRecordLogger.logLevelVerbose
 ```
-The example above is valid for **Realm** and **Objective-C**. Available querying options are:
-
-```swift
-public func by(predicate: NSPredicate) -> SugarRecordFinder {}
-public func by(predicateString: NSString) -> SugarRecordFinder {}
-public func by(key: String, equalTo value: String) -> SugarRecordFinder {}
-public func sorted(by sortingKey: String, ascending: Bool) -> SugarRecordFinder {}
-public func sorted(by sortDescriptor: NSSortDescriptor) -> SugarRecordFinder {}
-public func sorted(by sortDescriptors: [NSSortDescriptor]) -> SugarRecordFinder {}
-public func all() -> SugarRecordFinder {}
-public func first() -> SugarRecordFinder {}
-public func last() -> SugarRecordFinder {}
-public func firsts(number: Int) -> SugarRecordFinder {}
-public func lasts(number: Int) -> SugarRecordFinder {}
-public func count() -> Int {}
-```
-
-Filtering and sortering methods can be concatenated and finally fetched using `find()`
-
-### FetchedResultsController (CoreData only)
-
-Previous filtering method can be finally  translated into an array of results using the `find()` method. However if you want to connect those results and listein their changes using a NSFetchedResultsController you have a method:
-
-```swift
-public func fetchedResultsController(section: String?, cacheName: String?) -> NSFetchedResultsController
-```
-
-That returns the  NSFetchedResultsController with your Queryng predicates and sort descriptors:
-
-```swift
-let frc: NSFetchedResultsController = User("age", equalTo: "10").fetchedResultsController("city", nil)
-```
-**Note:** *Do not use this with Realm objects because it's a feature only available for CoreData
-
