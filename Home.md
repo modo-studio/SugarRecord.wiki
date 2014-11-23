@@ -5,6 +5,7 @@ Welcome to the SugarRecord wiki. You'll find here useful information about the l
 - About SugarRecord: [Link](https://github.com/SugarRecord/SugarRecord/wiki/SugarRecord)
 - Setup SugarRecord: [Link](https://github.com/SugarRecord/SugarRecord/wiki/Setup-SugarRecord)
 - Working with Stacks: [Link](https://github.com/SugarRecord/SugarRecord/wiki/Working-with-Stacks)
+- Operations: [Link](https://github.com/SugarRecord/SugarRecord/wiki/Operations)
 - Advanced operations with SugarRecord: [Link](https://github.com/SugarRecord/SugarRecord/wiki/Advanced-operations-with-SugarRecord)
 - Mapping models: [Link](https://github.com/SugarRecord/SugarRecord/wiki/Mapping-models)
 - Advices: [Link](https://github.com/SugarRecord/SugarRecord/wiki/Advices)
