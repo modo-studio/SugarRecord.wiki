@@ -26,8 +26,6 @@ let saved: Bool = user.save()
 ```
 **Note:** * what `save()` method actually does it o save the context **where** the object is alive
 
-#TODO: If the user saves  n times it will be saved n times , defensive code has to be added here.
-
 ### Objects edition
 
 To edit your objects you have to notify SugarRecord that you are going to start/end an edition. If you are going to edit only one object you can do it quickly with the methods `beginWriting()` and `endWriting() `. It's very important to tell SugarRecord about any edition or you app might crash. Take a look to the example below
