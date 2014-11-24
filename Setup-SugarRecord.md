@@ -18,7 +18,7 @@ Cocoapods doesn't support support Swift libraries yet so the instalation process
 
 ### CoreData with Restkit
 
-1. Your project needs the RetKit framework. Install it using CocoaPods or its Github Repo steps.
+1. Your project needs the RestKit framework. Install it using CocoaPods or its Github Repo steps.
 2. Ensure that your project has the CoreData framework too.
 3. Drag the `/library` folder into your project and rename it to `SugarRecord`
 4. Remove the Realm folder because you don't need it.
