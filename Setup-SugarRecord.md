@@ -5,7 +5,7 @@ Cocoapods doesn't support support Swift libraries yet so the instalation process
 
 1. Download the project into your project's libraries folder. You can use git submodules too `git submodule add https://github.com/sugarrecord/sugarrecord myproject/libraries`
 2. You have to add now the project files **into your project's target**. To do it, Drag SugarRecord.xcodeproj to your project in the Project Navigator that you'll find on the `SugarRecord/project` folder.
-3. Finally you have to specify which framework you would like to compile with your project. There are three:
+3. Finally you have to specify which framework you would like to compile with your project. There are two:
   - SRCoreData
   - SRRealm
 4. In the *build phases* tab of your project's main target. Add the `.framework` you chose in the **Target Dependencies** group.
