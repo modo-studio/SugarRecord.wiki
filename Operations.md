@@ -59,7 +59,7 @@ Fetching elements had never been so easy as it's now with SugarRecord. Take a lo
 ```swift
 let users: [User]? = User.sorted(by:"name", ascending: true).firsts(10).find()?
 users: User? = User().find()?.first as User?
-users: [User]? = User("age", equalTo: "10").sorted(by:"name", ascending: true).find() as [User]?
+users: [User]? = User.by("age", equalTo: "10").sorted(by:"name", ascending: true).find() as [User]?
 users: [User]? = User.all().find() as [User]?
 ```
 The example above is valid for **Realm** and **Objective-C**. Available querying options are:
