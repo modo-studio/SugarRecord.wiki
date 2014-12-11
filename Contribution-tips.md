@@ -38,6 +38,18 @@ bundle install
 bundle exec ./cocoadocs.rb preview SugarRecord
 ```
 
+Another option might be using [Jazzy](https://github.com/realm/jazzy) that generates the documentation automatically with Swift style. 
+The documentation is under www.sugarrecord.com/docs
+The required command is:
+```bash
+jazzy -a pepibumur -u http://www.sugarrecord.com -m SugarRecord -g https://github.com/sugarrecord/sugarrecord
+```
+If you have problems with UTF-8 and gsub export the following env vars:
+```bash
+export LC_ALL=en_US.UTF-8
+export LANG=en_US.UTF-8
+```
+
 ## PR Requirements
 
 - It *has to* do what it's expected to do.
