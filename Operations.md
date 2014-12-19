@@ -81,6 +81,18 @@ public func count() -> Int {}
 
 Filtering and sortering methods can be concatenated and finally fetched using `find()`
 
+### Count
+You can get the count of any entity model without having to fetch all the entities that match your filter. The way to do that is using `count()` directly on the model which is going to return the **count of all the items of that entity** or you can use count after the filtering:
+
+```swift
+// Getting the count of all items
+Person.count()
+
+// Getting the count of filtered items
+Person.by("age", 32).count()
+```
+*Note: This feature was implemented by @twobitlabs after figuring out that we were fetching all the elements to count them using the Array instead of querying directly the cost which is better on performance terms*
+
 ### FetchedResultsController (CoreData only)
 
 Previous filtering method can be finally  translated into an array of results using the `find()` method. However if you want to connect those results and listein their changes using a NSFetchedResultsController you have a method:
