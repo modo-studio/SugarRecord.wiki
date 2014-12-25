@@ -58,9 +58,9 @@ Fetching elements had never been so easy as it's now with SugarRecord. Take a lo
 
 ```swift
 let users: [User]? = User.sorted(by:"name", ascending: true).firsts(10).find()?
-users: User? = User().find()?.first as User?
-users: [User]? = User.by("age", equalTo: "10").sorted(by:"name", ascending: true).find() as [User]?
-users: [User]? = User.all().find() as [User]?
+users: User? = User().find().firstObject() as User?
+users = User.by("age", equalTo: "10").sorted(by:"name", ascending: true).find() //SugarRecordResults<NSManagedObject>
+users = User.all().find() //SugarRecordResults<NSManagedObject>
 ```
 The example above is valid for **Realm** and **Objective-C**. Available querying options are:
 
@@ -80,6 +80,24 @@ public func count() -> Int {}
 ```
 
 Filtering and sortering methods can be concatenated and finally fetched using `find()`
+
+#### Important note
+SugarRecord manages query results using a custom type, **SugarRecordResults**. The reason of that results type is that while CoreData uses `[NSManagedObject]` arrays, Realm uses a custom type RLMResults which is a kind a collection with pointers to the database objects (not real objects). **To not loose** that Realm's feature which was thought to keep a high performance on queries SugarRecord solution was using a type over those that abstract the collection behaviour of both libraries. That type conforms the `SequenceType` protocol which means that you can iterate over it like if it was a collection:
+
+```swift
+public class SugarRecordResults<T>: SequenceType
+{
+public var count:Int
+func objectAtIndex(index: UInt) -> T!
+func firstObject() -> T!
+func lastObject() -> T!
+func indexOfObject(object: T) -> Int
+func indexOfObjectWithPredicate(predicate: NSPredicate!) -> Int
+func objectsWithPredicate(predicate: NSPredicate!) -> SugarRecordResults<T>!
+func sortedResultsUsingProperty(property: String!, ascending: Bool) -> SugarRecordResults<T>!
+}
+```
+*Note: If you want to retrieve the source collection you can do it using the method `realCollection()` of SugarRecordResults*
 
 ### Count
 You can get the count of any entity model without having to fetch all the entities that match your filter. The way to do that is using `count()` directly on the model which is going to return the **count of all the items of that entity** or you can use count after the filtering:
