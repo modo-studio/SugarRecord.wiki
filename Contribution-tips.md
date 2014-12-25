@@ -57,7 +57,7 @@ export LANG=en_US.UTF-8
 - It *has to* have a detailed PR explaining the why and what of the PR. In case of being related with an issue, that issue should be attached too.
 - It *has to* be attached to the last available  milestone (*that in most of cases will be related with the next version to be released*)
 - It *hast to* have a code that follows that Swift Style guideline: https://github.com/SugarRecord/swift-style-guide
-
+- **The local continuous integration script should pass `bash ci.sh`**
 
 ## Issues/PR Management
 
