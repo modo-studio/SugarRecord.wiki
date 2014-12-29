@@ -91,10 +91,6 @@ public var count:Int
 func objectAtIndex(index: UInt) -> T!
 func firstObject() -> T!
 func lastObject() -> T!
-func indexOfObject(object: T) -> Int
-func indexOfObjectWithPredicate(predicate: NSPredicate!) -> Int
-func objectsWithPredicate(predicate: NSPredicate!) -> SugarRecordResults<T>!
-func sortedResultsUsingProperty(property: String!, ascending: Bool) -> SugarRecordResults<T>!
 }
 ```
 *Note: If you want to retrieve the source collection you can do it using the method `realCollection()` of SugarRecordResults*
