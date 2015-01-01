@@ -1,8 +1,8 @@
 Although we've tried to offer an easy API interface for beginners we have advanced options too to go further into lower layers of the library. SugarRecord offers operations closures connected with your stacks to work directly with these context and decide then when and how saving them.
 
 ```swift
-SugarRecord.operation(inBackground: true, SugarRecordStackType.SugarRecordStackTypeRealm, closure: { (context) -> () in
-  users: [User]? = User.all().find(inContext: context)?
+SugarRecord.operation(inBackground: true, stackType:.SugarRecordEngineRealm, closure: { (context) -> () in
+  let users: [User]? = User.all().find(inContext: context)?
   context.beginWriting() // <- Notifying we're starting the edition
   for user in users {
     user.age++
@@ -22,10 +22,10 @@ class func create(inContext context: SugarRecordContext) -> AnyObject
 **This is especially useful if you are inserting a big collection coming from the API into your database**
 
 ```swift
-SugarRecord.operation(inBackground: true, SugarRecordStackType.SugarRecordStackTypeRealm, closure: { (context) -> () in
+SugarRecord.operation(inBackground: true, stackType:.SugarRecordEngineRealm, closure: { (context) -> () in
   context.beginWriting() // <- Notifying we're starting the edition
   for userJSON in users {
-    user: User = User.create(inContext: context) as User
+    let user: User = User.create(inContext: context) as User
     context.insertObject(user)
   }
   context.endWriting() // <- Notifying that we've finished the edition
