@@ -13,8 +13,8 @@ Cocoapods doesn't support support Swift libraries yet so the instalation process
 ### The Cocoapods way
 CocoaPods for Swift is still *experimental*. Try it but it might not work properly:
 
-1. Install the pre-release version of Cocoapods 0.36 `sudo gem install cocoapods --pre`
-2. Add SugarRecord to your Podfile
+* Install the pre-release version of Cocoapods 0.36 `sudo gem install cocoapods --pre`
+* Add SugarRecord to your Podfile
 ```ruby
 source 'https://github.com/CocoaPods/Specs.git'
 platform :ios, '8.0'
@@ -22,9 +22,9 @@ pod 'SugarRecord/CoreData', :git => 'https://github.com/SugarRecord/SugarRecord.
 ```
 *Note: You can install SugarRecord/Realm or SugarRecord/CoreData+RestKit, depending on your needs*
 
-3. Install **using** `pod install`
-4. The library should be integrated with your project. Open it from the `.xcworkspace` file.
-5. Import the SugarRecord module on your Swift files where you are going to use it, `@import SugarRecord`
+* Install **using** `pod install`
+* The library should be integrated with your project. Open it from the `.xcworkspace` file.
+* Import the SugarRecord module on your Swift files where you are going to use it, `@import SugarRecord`
 
 ## Initialize SugarRecord with a stack
 
