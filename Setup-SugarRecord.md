@@ -24,7 +24,7 @@ pod 'SugarRecord/CoreData', :git => 'https://github.com/SugarRecord/SugarRecord.
 
 * Install **using** `pod install`
 * The library should be integrated with your project. Open it from the `.xcworkspace` file.
-* Import the SugarRecord module on your Swift files where you are going to use it, `@import SugarRecord`
+* Import the SugarRecord module on your Swift files where you are going to use it, `import SugarRecord`
 
 ## Initialize SugarRecord with a stack
 
