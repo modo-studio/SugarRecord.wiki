@@ -59,6 +59,14 @@ convenience public init(databasePath: String, model: NSManagedObjectModel, iclou
 - **iCloudDataDirectoryName:** Is the name of the directory where the database will be stored in. It should always end with .nosync *(by default data.nosync)*
 - **iCloudLogsDirectory:** Is the name of the directory where the database change logs will be stored in
 
+**Notes**
+
+Initializing of the iCloudCDStack happens on a background thread which means that you could potentially attempt to use it before it has finished initializing. To avoid this, iCloudCDStack will post an "iCloudStackInitialized" notification.
+
+```swift
+NSNotificationCenter.defaultCenter().addObserver(self, selector: "icloudInitialized", name: "iCloudStackInitialized", object: nil)
+```
+
 
 ## Default Core Data Stack + Restkit
 - **Class:** RestkitCDStack
