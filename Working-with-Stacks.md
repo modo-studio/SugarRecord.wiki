@@ -44,28 +44,21 @@ With the stack of iCloud you'll be able to persist your users' data in iCloud ea
 
 **Constructors**
 ```swift
-public init(databaseURL: NSURL, model: NSManagedObjectModel?, automigrating: Bool, icloudData: iCloudData)
-convenience public init(databaseName: String, icloudData: iCloudData)
-convenience public init(databaseURL: NSURL, icloudData: iCloudData)
-convenience public init(databaseName: String, model: NSManagedObjectModel, icloudData: iCloudData)
-convenience public init(databasePath: String, model: NSManagedObjectModel, icloudData: iCloudData)
+public init(databaseURL: NSURL, model: NSManagedObjectModel?, automigrating: Bool, icloudData: iCloudData, completion: {})
+convenience public init(databaseName: String, icloudData: iCloudData, completion: {})
+convenience public init(databaseURL: NSURL, icloudData: iCloudData, completion: {})
+convenience public init(databaseName: String, model: NSManagedObjectModel, icloudData: iCloudData, completion: {})
+convenience public init(databasePath: String, model: NSManagedObjectModel, icloudData: iCloudData, completion: {})
 ```
 
 **Properties**
 - **icloudData**: iCloudData object with information about the iCloud connection
+- **completion**: Closure to be executed when iCloud stack finishes initializing
 
 **iCloudData properties**
 - **iCloudAppID:** Is the full AppID (including the Team Prefix). It's needed to change tihs to match the Team Prefix found in the iOS Provisioning profile.
 - **iCloudDataDirectoryName:** Is the name of the directory where the database will be stored in. It should always end with .nosync *(by default data.nosync)*
 - **iCloudLogsDirectory:** Is the name of the directory where the database change logs will be stored in
-
-**Notes**
-
-Initializing of the iCloudCDStack happens on a background thread which means that you could potentially attempt to use it before it has finished initializing. To avoid this, iCloudCDStack will post an "iCloudStackInitialized" notification.
-
-```swift
-NSNotificationCenter.defaultCenter().addObserver(self, selector: "icloudInitialized", name: "iCloudStackInitialized", object: nil)
-```
 
 
 ## Default Core Data Stack + Restkit
