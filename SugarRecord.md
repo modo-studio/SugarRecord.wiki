@@ -1,31 +1,21 @@
-[![Gitter](https://badges.gitter.im/Join Chat.svg)](https://gitter.im/SugarRecord/SugarRecord?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge)
-
-
-[![Twitter: @pepibumur](https://img.shields.io/badge/contact-@pepibumur-blue.svg?style=flat)](https://twitter.com/pepibumur)
-[![Language: Swift](https://img.shields.io/badge/lang-Swift-yellow.svg?style=flat)](https://developer.apple.com/swift/)
-[![Build Status](https://travis-ci.org/SugarRecord/SugarRecord.svg?branch=develop)](https://travis-ci.org/SugarRecord/SugarRecord)
-[![Language: Swift](https://img.shields.io/badge/license-MIT-lightgrey.svg?style=flat)](http://opensource.org/licenses/MIT)
-
 ## What is SugarRecord?
-SugarRecord is a management library to make it easier work with **CoreData and REALM**. Thanks to SugarRecord you'll be able to start working with **CoreData/REALM** with just a few lines of code:
+SugarRecord is a data management library designed to make working with **CoreData** and **Realm** simpler. Thanks to SugarRecord you’ll be able to use **CoreData/Realm** with just a few lines of code:
 
-1. Choose your preferred stack among the available ones (*You can even propose your own!*)
-2. Enjoy with your database operations
+1. Choose your preferred stack from the provided stacks _you can also implement your own!_
+2. Enjoy how easy database operations are with our library
 
-The library is completetly written in Swift and fully tested to ensure the behaviour is the expected one.
+The library is completely written in Swift and is fully tested to ensure the behavior is as expected.
 
-**There's a Google Group where you can leave your topics, question, doubts, suggestions and stuff besides issues https://groups.google.com/forum/#!forum/sugarrecord .**
+**NOTE: We have a Google Group where you can leave your questions, doubts, suggestions, and other comments [here]. We also have a blog where we’ll post about the library’s development which you can check out [here].**
 
-**Moreover we have a blog to talk about the library, check it here: [http://www.sugarrecord.com/](http://www.sugarrecord.com)**
-
-**Stared by [@pepibumur](http://www.twitter.com/pepibumur)**
+**The Library was started by [@pepibumur](http://www.twitter.com/pepibumur) and is now maintained by [@dchavezlive](https://twitter.come/dchavezlive)**
 
 ## Features
 
-- Support for Realm and CoreData using the same syntax
+- Support for Realm and CoreData using same syntax
 - Multiple stacks (for Realm, CoreData, CoreData+iCloud)
-- Sugar syntax, forget about complicated lines of code to fetch your last 20 users!
-- Written 100% in Swift and compatible with Swift projects (in case of Objective-C a wrapper is needed)
+- Simple and modern syntax, forget about complicated lines of code to fetch your last 20 users!
+- Written 100% in Swift and compatible with Swift projects
 - Compatible with OSX and iOS
 - Fully documented with a playground tutorial and an updated Wiki page
 - Fully tested (all components are tested using XCTest)
@@ -36,11 +26,11 @@ The library is completetly written in Swift and fully tested to ensure the behav
 
 ![image](https://raw.githubusercontent.com/SugarRecord/SugarRecord/develop/Resources/scheme.png)
 The scheme above shows the structure of SugarRecord. It's formed by:
-- **Database Models Extensions**: To add the sugar syntax that links these models with SugarRecord and the database.
+- **Database Models Extensions**: Adds our custom syntax that links these models with SugarRecord and the database.
 - **Finder**: SugarRecord custom element to abstract the querying components from the type of storage (Realm or CoreData)
-- **Core**: Main component of the library that translates Save/Delete/Find calls into internal operations using the stacks set.
-- **SugarRecord contexts**: Altough Realm doesn't have contexts as we have in CoreData, we have created abstracted contexts that surround the user operations with models independently if you are using CoreData or Realm. Yeah!
-- **Stack**: The storage stack is another key piece in SugarRecord because it knows how and when persist/fetch/delete your objects into the database. You can tell SugarRecord which stack it should use.
+- **Core**: Main component of the library that translates Save/Delete/Find calls into the appropriate internal operations for the stack.
+- **SugarRecord contexts**: Although Realm doesn't have contexts as we have in CoreData, we have created abstracted contexts that surround the user operations with models independently of which stack you’re using. Yeah!
+- **Stack**: The storage stack is another key piece in SugarRecord because it knows how and when to persist/fetch/delete your objects into the database. You can tell SugarRecord which stack it should use.
 
 ## Mailing list
 
