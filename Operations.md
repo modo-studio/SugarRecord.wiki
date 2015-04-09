@@ -1,10 +1,10 @@
-With everything setup we're ready to start working with our database models. The main  advantage of using SugarRecord  is its fresh and sugar syntax that allows you to do operations that whould take more than one line in CoreData/Realm in just one human-readable line.
+With everything setup we're ready to start working with our database models. The main  advantage of using SugarRecord is its fresh and sugar syntax that allows you to do operations that whould take more than one line in CoreData/Realm in just one human-readable line.
 
 The basic operations we can do with database models are: creation, edition, deletion and querying.
 
 ## Transactions
 
-Operations like edition/deletion/creation **MUST** be grouped in a transaction. The way to group different operations into a single trasaction is using the following methods of the SugarRecordContext:
+Operations like editing and deletion **MUST** be grouped in a transaction. The way to group different operations into a single transaction is using the following methods of the SugarRecordContext:
 
 ```swift
 context.beginWriting()
