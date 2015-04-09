@@ -1,14 +1,14 @@
 ## What is SugarRecord?
 SugarRecord is a data management library designed to make working with **CoreData** and **Realm** simpler. Thanks to SugarRecord you’ll be able to use **CoreData/Realm** with just a few lines of code:
 
-1. Choose your preferred stack from the provided stacks _you can also implement your own!_
+1. Choose your preferred stack from the provided stacks (_you can also implement your own!_)
 2. Enjoy how easy database operations are with our library
 
 The library is completely written in Swift and is fully tested to ensure the behavior is as expected.
 
 **NOTE: We have a Google Group where you can leave your questions, doubts, suggestions, and other comments [here]. We also have a blog where we’ll post about the library’s development which you can check out [here].**
 
-**The Library was started by [@pepibumur](http://www.twitter.com/pepibumur) and is now maintained by [@dchavezlive](https://twitter.come/dchavezlive)**
+**The library was started by [@pepibumur](http://www.twitter.com/pepibumur) and is now maintained by [@dchavezlive](https://twitter.come/dchavezlive)**
 
 ## Features
 
