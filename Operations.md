@@ -82,7 +82,7 @@ public func count() -> Int {}
 Filtering and sortering methods can be concatenated and finally fetched using `find()`
 
 #### Important note
-SugarRecord manages query results using a custom type, **SugarRecordResults**. The reason of that results type is that while CoreData uses `[NSManagedObject]` arrays, Realm uses a custom type RLMResults which is a kind a collection with pointers to the database objects (not real objects). **To not loose** that Realm's feature which was thought to keep a high performance on queries SugarRecord solution was using a type over those that abstract the collection behaviour of both libraries. That type conforms the `SequenceType` protocol which means that you can iterate over it like if it was a collection:
+SugarRecord manages query results using a custom type, **SugarRecordResults**. The reason of that results type is that while CoreData uses `[NSManagedObject]` arrays, Realm uses a custom type RLMResults which is a kind a collection with pointers to the database objects (not real objects). **To not lose** that Realm's feature which was thought to keep a high performance on queries, SugarRecord's solution was using a type over those that abstract the collection behavior of both libraries. That type conforms the `SequenceType` protocol which means that you can iterate over it like if it was a collection:
 
 ```swift
 public class SugarRecordResults<T>: SequenceType
