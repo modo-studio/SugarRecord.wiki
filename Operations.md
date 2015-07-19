@@ -1,4 +1,4 @@
-With everything setup we're ready to start working with our database models. The main  advantage of using SugarRecord is its fresh and sugar syntax that allows you to do operations that whould take more than one line in CoreData/Realm in just one human-readable line.
+With everything setup we're ready to start working with our database models. The main  advantage of using SugarRecord is its fresh and sugar syntax that allows you to do operations that would take more than one line in CoreData/Realm in just one human-readable line.
 
 The basic operations we can do with database models are: creation, edition, deletion and querying.
 
