@@ -28,7 +28,7 @@ pod 'SugarRecord/CoreData', :git => 'https://github.com/SugarRecord/SugarRecord.
 
 ## Initialize SugarRecord with a stack
 
-SugarRecord needs you to pass the stack you are going to work with *(you can learn more about stacks [here](TODO))*. There are some stacks availables to use directly but you can implement your own regarding your needs. Keep in mind that it's important to set it because otherwise SugarRecord won't have a way communicate your models with the database. Take a look how it would be using the default stack of Realm and CoreData:
+SugarRecord needs you to pass the stack you are going to work with *(you can learn more about stacks [[here|Working with Stacks]])*. There are some stacks availables to use directly but you can implement your own regarding your needs. Keep in mind that it's important to set it because otherwise SugarRecord won't have a way communicate your models with the database. Take a look how it would be using the default stack of Realm and CoreData:
 
 ```swift
 // Example initializing SugarRecord with the default Realm
