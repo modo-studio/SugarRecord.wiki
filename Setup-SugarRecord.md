@@ -1,5 +1,5 @@
 ## Integrate in your project
-Cocoapods doesn't support support Swift libraries yet so the instalation process has to be manual. To import SugarRecord into your project:
+Cocoapods doesn't support Swift libraries yet so the installation process has to be manual. To import SugarRecord into your project:
 
 1. Get the project integrating it using **git submodules** `git submodule add https://github.com/sugarrecord/sugarrecord myproject/libraries` or just downloading and copying.
 2. Depending on your requirements you have to:
@@ -28,7 +28,7 @@ pod 'SugarRecord/CoreData', :git => 'https://github.com/SugarRecord/SugarRecord.
 
 ## Initialize SugarRecord with a stack
 
-SugarRecord needs you to pass the stack you are going to work with *(you can learn more about stacks [[here|Working with Stacks]])*. There are some stacks availables to use directly but you can implement your own regarding your needs. Keep in mind that it's important to set it because otherwise SugarRecord won't have a way communicate your models with the database. Take a look how it would be using the default stack of Realm and CoreData:
+SugarRecord needs you to pass the stack you are going to work with *(you can learn more about stacks [[here|Working with Stacks]])*. There are some stacks available to use directly but you can implement your own regarding your needs. Keep in mind that it's important to set it because otherwise SugarRecord won't have a way communicate your models with the database. Take a look how it would be using the default stack of Realm and CoreData:
 
 ```swift
 // Example initializing SugarRecord with the default Realm
